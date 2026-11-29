@@ -1,0 +1,3222 @@
+/* ── Login page — AMA Davao premium portal ── */
+.login-page {
+    --login-blue: #0a3d8f;
+    --login-blue-dark: #072d6b;
+    --login-blue-deep: #041c45;
+    --login-blue-light: #1a56b8;
+    --login-red: #8B1A1A;
+    --login-red-dark: #6e1414;
+    --login-red-soft: #fff5f5;
+    --login-surface: #fdfcfb;
+    --login-text: #0f172a;
+    --login-muted: #64748b;
+    --login-radius: 5px;
+    --login-radius-sm: 5px;
+    --login-shadow:
+        0 1px 0 rgba(255, 255, 255, 1) inset,
+        0 22px 48px rgba(4, 28, 69, 0.28),
+        0 6px 18px rgba(0, 0, 0, 0.1);
+    min-height: 100vh;
+    height: auto;
+    overflow-x: hidden;
+    background: var(--login-blue-deep);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.login-page a,
+.login-page button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.login-page a:focus,
+.login-page a:focus-visible,
+.login-page button:focus,
+.login-page button:focus-visible {
+    outline: none !important;
+}
+
+.login-page::before {
+    display: none;
+}
+
+.login-page img {
+    -webkit-user-drag: none !important;
+    -khtml-user-drag: none;
+    -moz-user-drag: none;
+    -o-user-drag: none;
+    user-drag: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+    pointer-events: none;
+}
+
+.login-page a img,
+.login-page button img {
+    pointer-events: auto;
+}
+
+/* ── Layout shell ── */
+.login-split {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: relative;
+    place-items: stretch;
+    align-items: stretch;
+    padding: 0;
+}
+
+/* ── Left info panel ── */
+.login-info-panel {
+    display: none;
+    width: 100%;
+    min-width: 0;
+    align-self: stretch;
+    justify-self: stretch;
+}
+
+.login-info-photo {
+    position: relative;
+    overflow: hidden;
+    background: #0a3d8f;
+    min-height: 0;
+}
+
+.login-info-slideshow {
+    position: absolute;
+    inset: 0;
+}
+
+.login-info-slide,
+.login-info-photo-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.login-info-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    object-fit: contain;
+    object-position: center;
+    transition: opacity 1.2s ease-in-out;
+}
+
+.login-info-photo-img {
+    object-fit: cover;
+    object-position: center;
+}
+
+.login-info-slide.is-active {
+    opacity: 1;
+}
+
+.login-info-photo.is-placeholder::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(160deg, rgba(10, 61, 143, 0.15), rgba(10, 61, 143, 0.55)),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.04) 0,
+            rgba(255, 255, 255, 0.04) 2px,
+            transparent 2px,
+            transparent 10px
+        );
+    pointer-events: none;
+}
+
+.login-info-photo.is-placeholder .login-info-photo-img {
+    display: none;
+}
+
+.login-info-mission {
+    background: var(--login-blue);
+    color: #fff;
+    padding: 28px 24px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.login-info-mission-title {
+    margin: 0 0 14px;
+    font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+}
+
+.login-info-mission-text {
+    margin: 0;
+    font-size: clamp(0.78rem, 1.1vw, 0.88rem);
+    line-height: 1.65;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+/* ── Right hero panel ── */
+.login-hero-panel {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    align-self: stretch;
+    justify-self: stretch;
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow: hidden;
+    background-color: var(--login-blue-dark);
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.login-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    z-index: 0;
+}
+
+.login-hero-brand {
+    position: absolute;
+    top: max(16px, env(safe-area-inset-top));
+    right: max(20px, env(safe-area-inset-right));
+    z-index: 2;
+    pointer-events: none;
+}
+
+.login-hero-brand-logo {
+    width: clamp(120px, 14vw, 180px);
+    height: auto;
+    filter: drop-shadow(0 4px 16px rgba(0, 0, 0, 0.35));
+}
+
+.login-hero-contact {
+    position: absolute;
+    left: max(24px, env(safe-area-inset-left));
+    bottom: max(28px, env(safe-area-inset-bottom));
+    z-index: 2;
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    font-style: normal;
+    font-size: clamp(0.68rem, 0.9vw, 0.78rem);
+    font-weight: 500;
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 1px 8px rgba(0, 0, 0, 0.4);
+    max-width: 240px;
+}
+
+.login-hero-contact-heading {
+    font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    margin-bottom: 4px;
+    color: #fff;
+}
+
+.login-hero-contact a {
+    color: rgba(255, 255, 255, 0.95);
+    text-decoration: none;
+}
+
+.login-hero-contact a:hover {
+    text-decoration: underline;
+}
+
+/* ── Form panel (over hero) ── */
+.login-form-panel {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding:
+        max(72px, calc(env(safe-area-inset-top) + 56px))
+        max(20px, env(safe-area-inset-right))
+        max(24px, env(safe-area-inset-bottom))
+        max(20px, env(safe-area-inset-left));
+}
+
+.login-form-shell {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-portal-ajax-host {
+    width: 100%;
+}
+
+.login-portal-ajax-host[hidden] {
+    display: none !important;
+}
+
+.login-portal-gate {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-portal-gate[hidden] {
+    display: none !important;
+}
+
+.login-portal-gate-card {
+    width: 100%;
+    max-width: 420px;
+    margin-inline: auto;
+    padding: 12px 8px;
+    text-align: center;
+    color: #fff;
+    background: none;
+    border: none;
+    border-radius: 0;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    animation: portal-card-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-portal-gate-logo {
+    width: 128px;
+    height: auto;
+    margin: 0 auto 18px;
+    filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+}
+
+.login-portal-gate-eyebrow {
+    margin: 0 0 10px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+.login-portal-gate-title {
+    margin: 0 0 14px;
+    font-size: clamp(1.45rem, 3.2vw, 1.85rem);
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.035em;
+    text-shadow:
+        0 2px 24px rgba(0, 0, 0, 0.6),
+        0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.login-portal-gate-text {
+    margin: 0 auto 28px;
+    max-width: 34ch;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.94);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+.login-portal-gate-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 240px;
+    min-height: 54px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: var(--login-radius);
+    font: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 1) inset,
+        0 14px 36px rgba(0, 0, 0, 0.28);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, opacity 0.25s ease;
+}
+
+.login-portal-gate-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.65) 48%, transparent 72%);
+    transform: translateX(-120%);
+    animation: login-shine 3.2s ease-in-out 1.1s infinite;
+    pointer-events: none;
+}
+
+.login-portal-gate-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 1) inset,
+        0 18px 42px rgba(0, 0, 0, 0.32);
+}
+
+.login-portal-gate-btn:disabled {
+    opacity: 0.85;
+    cursor: wait;
+}
+
+.login-portal-gate-btn-spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(10, 61, 143, 0.2);
+    border-top-color: var(--login-blue);
+    border-radius: 50%;
+    animation: login-gate-spin 0.7s linear infinite;
+}
+
+.login-portal-gate-btn.is-loading .login-portal-gate-btn-label {
+    opacity: 0.75;
+}
+
+.login-portal-gate-btn.is-loading .login-portal-gate-btn-spinner {
+    display: inline-block;
+}
+
+@keyframes login-gate-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes login-shine {
+    0%, 55% { transform: translateX(-120%); }
+    75%, 100% { transform: translateX(120%); }
+}
+
+.login-page .portal-login-card.is-revealed {
+    animation: portal-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Desktop layout (1 : 2 split) ── */
+@media (min-width: 900px) {
+    .login-page {
+        height: 100vh;
+        max-height: 100vh;
+        overflow: hidden;
+    }
+
+    .login-split {
+        display: grid;
+        grid-template-columns: minmax(260px, 1fr) minmax(0, 2fr);
+        height: 100vh;
+        max-height: 100vh;
+        min-height: 0;
+        place-items: stretch;
+        align-items: stretch;
+        padding: 0;
+    }
+
+    .login-info-panel {
+        display: grid;
+        grid-template-rows: 1.35fr 0.65fr;
+        min-height: 0;
+        height: 100%;
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .login-info-photo {
+        min-height: 0;
+    }
+
+    .login-info-slide,
+    .login-info-photo-img {
+        inset: -1px;
+        width: calc(100% + 2px);
+        height: calc(100% + 2px);
+        object-fit: cover;
+        object-position: center center;
+    }
+
+    .login-hero-panel {
+        min-height: 0;
+        height: 100%;
+        width: 100%;
+        background-position: 58% center;
+    }
+
+    .login-hero-bg {
+        object-position: 58% center;
+    }
+
+    .login-hero-contact {
+        display: flex;
+    }
+
+    .login-form-panel {
+        position: absolute;
+        inset: 0;
+        padding: 32px 40px;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+    }
+
+    .login-form-shell,
+    .login-page .portal-login-card {
+        pointer-events: auto;
+    }
+
+    .login-form-shell {
+        max-width: 380px;
+    }
+
+    .login-hero-panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse 50% 60% at 70% 40%, rgba(255, 255, 255, 0.1), transparent 60%),
+            linear-gradient(
+                105deg,
+                rgba(4, 28, 69, 0.78) 0%,
+                rgba(7, 45, 107, 0.48) 42%,
+                rgba(7, 45, 107, 0.22) 100%
+            );
+    }
+}
+
+@media (min-width: 1200px) {
+    .login-hero-bg,
+    .login-hero-panel {
+        object-position: 56% center;
+        background-position: 56% center;
+    }
+}
+
+/* ── Login card (solid, no glass) ── */
+.login-page .portal-login-card {
+    width: min(460px, 100%);
+    padding: 0;
+    background: #fff;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: 1px solid rgba(10, 61, 143, 0.08);
+    border-radius: var(--login-radius);
+    box-shadow: var(--login-shadow);
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    animation: portal-card-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes portal-card-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (min-width: 900px) {
+    .login-page .portal-login-card {
+        width: 100%;
+        max-width: 392px;
+        max-height: calc(100vh - 48px);
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+}
+
+.login-page .portal-login-card::before,
+.login-page .portal-login-card::after {
+    display: none;
+}
+
+.login-page .portal-login-card-inner {
+    padding: 30px 28px 20px;
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ── Brand ── */
+.login-page .portal-login-card .login-brand {
+    margin: 0 0 22px;
+    gap: 8px;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(10, 61, 143, 0.1);
+}
+
+.login-page .portal-login-card .login-logo {
+    width: 124px;
+    max-width: 68%;
+    filter: drop-shadow(0 6px 16px rgba(10, 61, 143, 0.16));
+}
+
+.login-page .portal-login-card .login-brand-copy {
+    display: grid;
+    gap: 4px;
+}
+
+.login-page .portal-login-card .login-brand strong {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--login-blue);
+    font-weight: 800;
+}
+
+.login-page .portal-login-card .login-brand-copy span {
+    font-size: 0.78rem;
+    color: #475569;
+    font-weight: 700;
+}
+
+/* ── Alert ── */
+.login-page .portal-login-card .alert.danger {
+    border-radius: var(--login-radius-sm);
+    border: 1px solid rgba(220, 38, 38, 0.18);
+    background: linear-gradient(135deg, #fef2f2, #fee2e2);
+    font-size: 0.86rem;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    animation: login-alert-in 0.35s ease both;
+}
+
+@keyframes login-alert-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Portal copy ── */
+.login-page .portal-copy {
+    margin: 0 0 20px;
+    text-align: left;
+}
+
+.login-page .portal-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 10px;
+    padding: 6px 12px;
+    border-radius: var(--login-radius-sm);
+    background: linear-gradient(135deg, rgba(238, 244, 252, 0.95), rgba(220, 232, 248, 0.9));
+    border: 1px solid rgba(10, 61, 143, 0.12);
+    color: var(--login-blue);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    width: fit-content;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.login-page .portal-heading {
+    font-size: clamp(1.45rem, 4vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    color: var(--login-text);
+    margin: 0 0 8px;
+    line-height: 1.15;
+}
+
+.login-page .portal-sub {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #475569;
+    font-weight: 600;
+    margin: 0;
+}
+
+.login-page .portal-section-label {
+    margin: 0 0 10px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1e3a5f;
+}
+
+/* ── Portal links ── */
+.login-page .portal-grid {
+    display: grid;
+    gap: 10px;
+    padding: 2px 1px 8px;
+}
+
+.login-page .portal-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 15px;
+    border: 1px solid rgba(10, 61, 143, 0.1);
+    border-radius: var(--login-radius-sm);
+    background: #fff;
+    color: inherit;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(7, 45, 107, 0.04);
+    transition: border-color 0.25s, background 0.25s, transform 0.25s, box-shadow 0.25s;
+    animation: portal-link-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    overflow: hidden;
+}
+
+.login-page .portal-link:nth-child(1) { animation-delay: 0.08s; }
+.login-page .portal-link:nth-child(2) { animation-delay: 0.14s; }
+.login-page .portal-link:nth-child(3) { animation-delay: 0.2s; }
+.login-page .portal-link:nth-child(4) { animation-delay: 0.26s; }
+
+@keyframes portal-link-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.login-page .portal-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    background: var(--portal-accent, var(--login-red));
+    border-radius: 0 3px 3px 0;
+    transform: none;
+    opacity: 0.7;
+    transition:
+        top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        bottom 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.28s;
+}
+
+.login-page .portal-link:hover {
+    border-color: var(--portal-accent, var(--login-red));
+    background: var(--portal-bg, var(--login-red-soft));
+    box-shadow: 0 14px 28px var(--portal-shadow, rgba(139, 26, 26, 0.12));
+    transform: translateY(-2px);
+}
+
+.login-page .portal-link:hover::before,
+.login-page .portal-link:focus-visible::before {
+    top: 6px;
+    bottom: 6px;
+    opacity: 1;
+}
+
+.login-page .portal-link--student {
+    --portal-accent: #8B1A1A;
+    --portal-bg: #fff8f8;
+    --portal-shadow: rgba(139, 26, 26, 0.12);
+    --portal-icon-bg: linear-gradient(145deg, #fff0f0, #fde4e4);
+    --portal-icon-color: #8B1A1A;
+}
+
+.login-page .portal-link--coordinator {
+    --portal-accent: #7a1a4a;
+    --portal-bg: #fdf6f9;
+    --portal-shadow: rgba(122, 26, 74, 0.12);
+    --portal-icon-bg: linear-gradient(145deg, #fff0f6, #fce4ee);
+    --portal-icon-color: #7a1a4a;
+}
+
+.login-page .portal-link--partner {
+    --portal-accent: #9a5c10;
+    --portal-bg: #fffbf5;
+    --portal-shadow: rgba(154, 92, 16, 0.12);
+    --portal-icon-bg: linear-gradient(145deg, #fff8ec, #fef0d4);
+    --portal-icon-color: #9a5c10;
+}
+
+.login-page .portal-link--admin {
+    --portal-accent: #1e3a5f;
+    --portal-bg: #f5f8fc;
+    --portal-shadow: rgba(30, 58, 95, 0.12);
+    --portal-icon-bg: linear-gradient(145deg, #eef4fb, #dce8f5);
+    --portal-icon-color: #1e3a5f;
+}
+
+.login-page .portal-link-icon {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--login-radius-sm);
+    background: var(--portal-icon-bg);
+    color: var(--portal-icon-color);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.login-page .portal-link-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+}
+
+.login-page .portal-link-text {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+}
+
+.login-page .portal-link-title {
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--portal-accent, var(--login-red));
+}
+
+.login-page .portal-link-desc {
+    font-size: 0.76rem;
+    color: #475569;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.login-page .portal-link--student .portal-link-desc {
+    color: #7a2222;
+}
+
+.login-page .portal-link--coordinator .portal-link-desc {
+    color: #662d45;
+}
+
+.login-page .portal-link--partner .portal-link-desc {
+    color: #7a4f10;
+}
+
+.login-page .portal-link--admin .portal-link-desc {
+    color: #1e3a5f;
+}
+
+.login-page .portal-link-arrow {
+    margin-left: auto;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--login-radius-sm);
+    color: var(--portal-accent, var(--login-red));
+    background: #f8fafc;
+    border: 1px solid #e8edf3;
+    transition: background 0.25s, transform 0.25s;
+}
+
+.login-page .portal-link-arrow svg {
+    width: 15px;
+    height: 15px;
+    display: block;
+}
+
+.login-page .portal-link:hover .portal-link-arrow {
+    background: var(--portal-bg);
+    border-color: var(--portal-accent);
+    transform: translateX(2px);
+}
+
+/* ── Back link ── */
+.login-page .portal-back-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 16px 2px;
+    padding: 8px 12px 8px 12px;
+    border-radius: var(--login-radius);
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--login-muted);
+    background: rgba(238, 244, 252, 0.55);
+    border: none;
+    outline: none;
+    text-decoration: none;
+    overflow: hidden;
+    transition: color 0.25s, background 0.25s;
+}
+
+.login-page .portal-back-link::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--login-blue);
+    border-radius: 0 2px 2px 0;
+    transform: scaleY(1);
+    transform-origin: center;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.login-page .portal-back-link:focus,
+.login-page .portal-back-link:focus-visible {
+    outline: none;
+    background: rgba(238, 244, 252, 0.9);
+}
+
+.login-page .portal-back-link:hover {
+    color: var(--login-blue);
+    background: rgba(238, 244, 252, 0.72);
+}
+
+.login-page .portal-back-link:hover::before {
+    transform: scaleY(0.42);
+}
+
+.login-page .portal-back-link-icon {
+    position: relative;
+    z-index: 1;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: var(--login-radius-sm);
+    background: #f1f5f9;
+    border: none;
+    color: var(--login-muted);
+    transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+
+.login-page .portal-back-link:hover .portal-back-link-icon {
+    transform: translateX(-2px);
+    background: rgba(226, 232, 240, 0.9);
+    color: var(--login-blue);
+}
+
+.login-page .portal-back-link > span {
+    position: relative;
+    z-index: 1;
+}
+
+/* ── Portal badge ── */
+.login-page .portal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    margin: 0 0 18px;
+    border-radius: var(--login-radius-sm);
+    background: linear-gradient(135deg, #eef4fc, #dce8f8);
+    border: 1px solid rgba(10, 61, 143, 0.1);
+    color: var(--login-blue);
+    font-size: 0.84rem;
+    font-weight: 800;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.login-page .portal-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--login-blue);
+    box-shadow: 0 0 0 3px rgba(10, 61, 143, 0.15);
+}
+
+/* ── Form fields ── */
+.login-page .portal-login-form {
+    gap: 16px;
+}
+
+.login-page .portal-field {
+    display: grid;
+    gap: 7px;
+}
+
+.login-page .portal-field-label {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #334155;
+}
+
+.login-page .portal-field-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.login-page .portal-field-icon {
+    position: absolute;
+    left: 14px;
+    z-index: 2;
+    width: 20px;
+    height: 20px;
+    color: #94a3b8;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-page .portal-field-icon svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+}
+
+.login-page .portal-field-wrap input {
+    width: 100%;
+    border: 1.5px solid rgba(10, 61, 143, 0.12);
+    border-radius: var(--login-radius-sm);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--login-text);
+    padding: 14px 14px 14px 46px;
+    min-height: 52px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 550;
+    outline: none;
+    box-shadow: none !important;
+    transform: none;
+    transition: border-color 0.22s, background 0.22s;
+}
+
+.login-page .portal-field-wrap input::placeholder {
+    color: #94a3b8;
+    font-weight: 500;
+}
+
+.login-page .portal-field-wrap input:focus {
+    border-color: rgba(10, 61, 143, 0.45);
+    background: #fff;
+    box-shadow: none !important;
+    transform: none;
+}
+
+.login-page .portal-field-wrap:focus-within .portal-field-icon {
+    color: var(--login-blue);
+}
+
+/* ── Sign in button ── */
+.login-page .portal-login-form .btn-primary {
+    position: relative;
+    width: 100%;
+    min-height: 52px;
+    margin: 6px 0 0;
+    border: none;
+    border-radius: var(--login-radius);
+    background: linear-gradient(135deg, var(--login-blue-deep) 0%, var(--login-blue) 48%, var(--login-blue-light) 100%);
+    color: #fff;
+    font-size: 0.98rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    box-shadow: none !important;
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.login-page .portal-login-form .btn-primary::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 18%, rgba(255, 255, 255, 0.28) 48%, transparent 72%);
+    transform: translateX(-120%);
+    animation: login-shine 3.4s ease-in-out 0.8s infinite;
+    pointer-events: none;
+}
+
+.login-page .portal-login-form .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: none !important;
+}
+
+/* ── Footer ── */
+.login-page .login-card-footer {
+    margin-top: auto;
+    padding: 14px 24px 18px;
+    border-top: 1px solid rgba(10, 61, 143, 0.08);
+    text-align: center;
+    flex-shrink: 0;
+    background: #f8fafc;
+}
+
+.login-page .login-card-footer p {
+    margin: 0;
+    font-size: 0.7rem;
+    color: #334155;
+    font-weight: 600;
+}
+
+/* ── Stage ── */
+.login-page .portal-stage {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+}
+
+/* ── Mobile ── */
+@media (max-width: 899px) {
+    .login-page {
+        background: var(--login-blue-dark);
+    }
+
+    .login-split {
+        height: auto !important;
+        min-height: 100svh;
+        min-height: 100dvh;
+        padding: 0 !important;
+        gap: 0;
+    }
+
+    .login-hero-panel {
+        order: 1;
+        flex: 0 0 auto;
+        min-height: min(88svh, 680px);
+        min-height: min(88dvh, 680px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-position: center center;
+    }
+
+    .login-hero-bg {
+        object-position: center center;
+    }
+
+    .login-hero-panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse 90% 50% at 50% 12%, rgba(255, 255, 255, 0.12), transparent 50%),
+            linear-gradient(
+                180deg,
+                rgba(4, 28, 69, 0.45) 0%,
+                rgba(7, 45, 107, 0.12) 32%,
+                rgba(7, 45, 107, 0.48) 62%,
+                rgba(4, 28, 69, 0.88) 100%
+            );
+    }
+
+    .login-hero-brand {
+        top: max(12px, env(safe-area-inset-top));
+        right: max(14px, env(safe-area-inset-right));
+        opacity: 0.98;
+    }
+
+    .login-hero-brand-logo {
+        width: 92px;
+        filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.4));
+    }
+
+    .login-hero-contact {
+        display: none;
+    }
+
+    .login-form-panel {
+        position: relative;
+        z-index: 3;
+        flex: 0 0 auto;
+        width: 100%;
+        min-height: auto !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding:
+            max(64px, calc(env(safe-area-inset-top) + 48px))
+            max(18px, env(safe-area-inset-right))
+            max(28px, env(safe-area-inset-bottom))
+            max(18px, env(safe-area-inset-left));
+    }
+
+    .login-form-shell,
+    .login-portal-gate,
+    .login-portal-ajax-host {
+        width: 100%;
+        max-width: 440px;
+        margin-inline: auto;
+    }
+
+    .login-portal-gate-card {
+        padding: 8px 4px;
+        background: none;
+        border: none;
+        box-shadow: none;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .login-portal-gate-logo {
+        width: 110px;
+        margin-bottom: 16px;
+    }
+
+    .login-portal-gate-title {
+        font-size: 1.4rem;
+    }
+
+    .login-portal-gate-text {
+        font-size: 0.88rem;
+        margin-bottom: 24px;
+        max-width: 30ch;
+    }
+
+    .login-portal-gate-btn {
+        width: 100%;
+        max-width: 280px;
+        min-width: 0;
+        min-height: 52px;
+        background: #fff;
+        border: none;
+    }
+
+    .login-page .portal-login-card {
+        width: 100%;
+        max-width: none;
+        border-radius: var(--login-radius) !important;
+        padding: 0 !important;
+        background: #fff;
+        border: 1px solid rgba(10, 61, 143, 0.08);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        box-shadow:
+            0 22px 48px rgba(4, 28, 69, 0.3),
+            0 4px 14px rgba(0, 0, 0, 0.1);
+    }
+
+    .login-page .portal-login-card-inner {
+        padding: 24px 18px 16px;
+    }
+
+    .login-page .portal-login-card .login-brand {
+        margin-bottom: 16px;
+        padding-bottom: 14px;
+    }
+
+    .login-page .portal-login-card .login-logo {
+        width: 112px;
+    }
+
+    .login-page .portal-copy {
+        margin-bottom: 16px;
+    }
+
+    .login-page .forgot-recovery {
+        gap: 12px;
+    }
+
+    .login-page .forgot-recovery-head .portal-heading {
+        font-size: 1.2rem;
+    }
+
+    .login-page .forgot-recovery-lead {
+        font-size: 0.78rem;
+    }
+
+    .login-page .forgot-recovery-form {
+        gap: 10px;
+    }
+
+    .login-page .forgot-recovery-panel {
+        padding: 0;
+        gap: 12px;
+    }
+
+    .login-page .portal-login-card:has(.portal-view--forgot.is-active) {
+        max-height: none;
+    }
+
+    .login-page .portal-heading {
+        font-size: 1.4rem;
+    }
+
+    .login-page .portal-sub {
+        display: block;
+        font-size: 0.84rem;
+        line-height: 1.5;
+    }
+
+    .login-page .portal-section-label {
+        margin-bottom: 8px;
+    }
+
+    .login-page .portal-grid {
+        gap: 9px;
+    }
+
+    .login-page .portal-link {
+        min-height: 54px;
+        padding: 12px 13px;
+        gap: 11px;
+        background: #fff;
+        border: 1px solid rgba(10, 61, 143, 0.1);
+        border-radius: var(--login-radius-sm);
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+    }
+
+    .login-page .portal-link:active {
+        transform: scale(0.985);
+    }
+
+    .login-page .portal-link-icon {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border-radius: var(--login-radius-sm);
+    }
+
+    .login-page .portal-link-title {
+        font-size: 0.86rem;
+    }
+
+    .login-page .portal-link-desc {
+        display: block;
+        font-size: 0.72rem;
+        line-height: 1.35;
+    }
+
+    .login-page .portal-link-arrow {
+        width: 28px;
+        height: 28px;
+        flex: 0 0 28px;
+    }
+
+    .login-page .portal-field-wrap input {
+        font-size: 16px;
+        min-height: 52px;
+        border-radius: var(--login-radius-sm);
+    }
+
+    .login-page .portal-login-form .btn-primary {
+        min-height: 52px;
+        border-radius: var(--login-radius);
+    }
+
+    .login-page .login-card-footer {
+        padding: 12px 16px max(16px, env(safe-area-inset-bottom));
+        font-size: 0.68rem;
+    }
+
+    .login-info-panel {
+        display: block;
+        order: 2;
+        background: var(--login-blue-dark);
+        padding: 4px 0 max(20px, env(safe-area-inset-bottom));
+    }
+
+    .login-info-photo {
+        position: relative;
+        width: min(calc(100% - 32px), calc(280px * 4 / 3));
+        max-width: calc(100% - 32px);
+        margin-inline: auto;
+        margin-bottom: 16px;
+        aspect-ratio: 4 / 3;
+        max-height: 280px;
+        min-height: 200px;
+        height: auto;
+        border-radius: 5px;
+        overflow: hidden;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+        background: linear-gradient(160deg, #0a3d8f, #072d6b);
+    }
+
+    .login-info-photo::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        border-radius: inherit;
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+        z-index: 1;
+    }
+
+    .login-info-slideshow {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+    }
+
+    .login-info-slide,
+    .login-info-photo-img {
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 100%;
+        margin: auto;
+        object-fit: contain;
+        object-position: center center;
+    }
+
+    .login-info-slide {
+        background: transparent;
+    }
+
+    .login-info-photo-img {
+        position: absolute;
+    }
+
+    .login-info-mission {
+        padding: 8px 20px 28px;
+        background: linear-gradient(
+            180deg,
+            var(--login-blue) 0%,
+            var(--login-blue-dark) 100%
+        );
+    }
+
+    .login-info-mission-title {
+        font-size: 1.05rem;
+        margin-bottom: 12px;
+        line-height: 1.35;
+    }
+
+    .login-info-mission-text {
+        font-size: 0.82rem;
+        line-height: 1.65;
+        max-width: 36rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .login-hero-panel {
+        min-height: min(92svh, 620px);
+        min-height: min(92dvh, 620px);
+    }
+
+    .login-hero-brand-logo {
+        width: 76px;
+    }
+
+    .login-form-panel {
+        padding:
+            max(48px, calc(env(safe-area-inset-top) + 32px))
+            14px
+            16px;
+    }
+
+    .login-page .portal-heading {
+        font-size: 1.2rem;
+    }
+
+    .login-page .portal-login-card .login-logo {
+        width: 96px;
+    }
+
+    .login-page .portal-login-card-inner {
+        padding: 20px 16px 12px;
+    }
+
+    .login-page .portal-link {
+        padding: 10px;
+    }
+
+    .login-info-photo {
+        width: min(calc(100% - 28px), calc(240px * 4 / 3));
+        max-width: calc(100% - 28px);
+        min-height: 180px;
+        max-height: 240px;
+    }
+
+    .login-info-mission {
+        padding-inline: 16px;
+    }
+
+    .login-info-mission-title {
+        font-size: 0.98rem;
+    }
+
+    .login-info-mission-text {
+        font-size: 0.78rem;
+    }
+}
+
+/* ── Desktop compact ── */
+@media (min-width: 900px) {
+    .login-page .portal-login-card-inner {
+        padding: 22px 22px 12px;
+    }
+
+    .login-page .portal-login-card .login-brand {
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+    }
+
+    .login-page .portal-login-card .login-logo {
+        width: 104px;
+    }
+
+    .login-page .portal-copy {
+        margin-bottom: 14px;
+    }
+
+    .login-page .portal-heading {
+        font-size: 1.4rem;
+    }
+
+    .login-page .portal-grid {
+        gap: 8px;
+    }
+
+    .login-page .portal-link {
+        padding: 11px 13px;
+    }
+
+    .login-page .portal-link-title {
+        font-size: 0.84rem;
+    }
+
+    .login-page .portal-link-desc {
+        font-size: 0.72rem;
+    }
+}
+
+@media (min-width: 900px) and (max-height: 760px) {
+    .login-page .portal-login-card {
+        max-height: calc(100vh - 32px);
+    }
+
+    .login-page .portal-login-card-inner {
+        padding: 16px 18px 10px;
+    }
+
+    .login-page .portal-login-card .login-logo {
+        width: 88px;
+    }
+
+    .login-page .portal-heading {
+        font-size: 1.25rem;
+    }
+
+    .login-hero-contact {
+        font-size: 0.62rem;
+        max-width: 200px;
+    }
+}
+
+/* ── Student registration ── */
+.login-page.register-page .register-card {
+    max-width: 480px;
+}
+
+.login-page .register-form {
+    display: grid;
+    gap: 14px;
+}
+
+.login-page .register-name-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+}
+
+.login-page .field-optional {
+    font-weight: 500;
+    color: #94a3b8;
+    font-size: 0.82em;
+}
+
+.login-page .portal-field > input:not([type="file"]) {
+    width: 100%;
+    border: 1.5px solid rgba(10, 61, 143, 0.12);
+    border-radius: var(--login-radius-sm);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--login-text);
+    padding: 13px 14px;
+    min-height: 50px;
+    font: inherit;
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.login-page .portal-field > input:not([type="file"])::placeholder {
+    color: #cbd5e1;
+}
+
+.login-page .portal-field > input:not([type="file"]):focus {
+    border-color: rgba(10, 61, 143, 0.5);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(10, 61, 143, 0.08);
+}
+
+.login-page .portal-field > input[type="file"] {
+    width: 100%;
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 5px;
+    background: #fafbfc;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 0.86rem;
+    color: #475569;
+    cursor: pointer;
+}
+
+.login-page .register-cor-hint {
+    color: #64748b;
+    font-weight: 600;
+}
+
+.login-page .register-form .btn-primary {
+    position: relative;
+    width: 100%;
+    min-height: 52px;
+    margin: 4px 0 0;
+    border: none;
+    border-radius: var(--login-radius);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.22) inset,
+        0 12px 28px rgba(10, 61, 143, 0.34);
+    cursor: pointer;
+    overflow: hidden;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.login-page .register-form .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.28) inset,
+        0 16px 34px rgba(10, 61, 143, 0.42);
+}
+
+.login-page .portal-form-footer-links {
+    display: grid;
+    gap: 6px;
+    margin: 0;
+    text-align: center;
+}
+
+.login-page .portal-register-link {
+    margin: 0;
+    text-align: center;
+    font-size: 0.86rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.login-page .portal-register-link a {
+    color: var(--login-blue);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.login-page .portal-register-link a:hover {
+    text-decoration: underline;
+}
+
+.login-page .portal-forgot-link {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.login-page .reset-password-card .portal-login-card-inner {
+    padding-bottom: 28px;
+}
+
+.login-page .reset-password-back {
+    margin: 18px 0 0;
+    padding-bottom: 4px;
+}
+
+.login-page .reset-success {
+    display: grid;
+    gap: 18px;
+    padding: 8px 0 4px;
+}
+
+.login-page .reset-success-hero {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    text-align: center;
+    padding: 6px 4px 0;
+}
+
+.login-page .reset-success .forgot-ios-status {
+    width: 72px;
+    height: 72px;
+    margin: 0;
+    opacity: 0;
+    transform: scale(0.92);
+}
+
+.login-page .reset-success .forgot-ios-status-svg {
+    width: 72px;
+    height: 72px;
+}
+
+.login-page .reset-success.is-revealed .forgot-ios-status {
+    animation: forgot-ios-status-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-page .reset-success.is-revealed .forgot-ios-status-circle {
+    animation: forgot-ios-circle-draw 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.08s forwards;
+}
+
+.login-page .reset-success.is-revealed .forgot-ios-status-check {
+    animation: forgot-ios-check-draw 0.42s cubic-bezier(0.4, 0, 0.2, 1) 0.48s forwards;
+}
+
+.login-page .reset-success-copy {
+    display: grid;
+    gap: 8px;
+    max-width: 34ch;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.login-page .reset-success.is-revealed .reset-success-copy {
+    animation: forgot-recovery-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+}
+
+.login-page .reset-success .forgot-success-note {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.login-page .reset-success.is-revealed .forgot-success-note {
+    animation: forgot-recovery-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both;
+}
+
+.login-page .reset-success-actions {
+    display: grid;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.login-page .reset-success.is-revealed .reset-success-actions {
+    animation: forgot-recovery-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.96s both;
+}
+
+.login-page .reset-success-actions .btn-primary {
+    width: 100%;
+    min-height: 46px;
+    border-radius: var(--login-radius-sm);
+    font-weight: 700;
+}
+
+.login-page .reset-success-countdown {
+    margin: 0;
+    text-align: center;
+    font-size: 0.82rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.login-page .reset-password-card form.is-submitting .btn-primary {
+    pointer-events: none;
+    opacity: 0.92;
+}
+
+.login-page .portal-forgot-link a {
+    color: var(--login-blue);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.login-page .portal-forgot-link a:hover {
+    text-decoration: underline;
+}
+
+/* ── Forgot password recovery layout ── */
+.login-page .forgot-password-card .login-brand,
+.login-page .portal-login-card:has(.portal-view--forgot.is-active) .login-brand {
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+}
+
+.login-page .portal-login-card:has(.portal-view--forgot.is-active),
+.login-page .forgot-password-card {
+    max-height: none;
+    overflow: visible;
+}
+
+.login-page .portal-login-card:has(.portal-view--forgot.is-active) .portal-login-card-inner,
+.login-page .forgot-password-card .portal-login-card-inner {
+    overflow: visible;
+    flex: 0 1 auto;
+    min-height: auto;
+}
+
+.login-page .forgot-password-card .login-logo,
+.login-page .portal-login-card:has(.portal-view--forgot.is-active) .login-logo {
+    width: 104px;
+}
+
+.login-page .forgot-recovery {
+    display: grid;
+    gap: 16px;
+}
+
+.login-page .forgot-recovery.is-hidden,
+.login-page .forgot-recovery[hidden] {
+    display: none !important;
+}
+
+.login-page .forgot-recovery-head {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    text-align: center;
+}
+
+.login-page .forgot-recovery-head .portal-eyebrow {
+    margin-bottom: 0;
+    justify-self: center;
+}
+
+.login-page .forgot-recovery-head .portal-heading {
+    margin: 0;
+    font-size: 1.34rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.login-page .portal-login-card:has(.portal-view--forgot.is-active) .portal-view--form .portal-badge {
+    display: none !important;
+}
+
+.login-page .forgot-recovery-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    justify-self: center;
+    width: fit-content;
+    max-width: 100%;
+    margin: 2px 0 0;
+    padding: 5px 10px 5px 8px;
+    border-radius: var(--login-radius-sm);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--login-blue);
+    background: linear-gradient(135deg, rgba(238, 244, 252, 0.95), rgba(220, 232, 248, 0.88));
+    border: 1px solid rgba(10, 61, 143, 0.12);
+    box-shadow: none;
+}
+
+.login-page .forgot-recovery-role--partner {
+    color: #9a3412;
+    background: linear-gradient(135deg, rgba(255, 247, 237, 0.95), rgba(255, 237, 213, 0.9));
+    border-color: rgba(154, 52, 18, 0.14);
+}
+
+.login-page .forgot-recovery-role--partner .forgot-recovery-role-dot {
+    background: #c2410c;
+    box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
+}
+
+.login-page .forgot-recovery-role--coordinator {
+    color: #5b21b6;
+    background: linear-gradient(135deg, rgba(245, 243, 255, 0.95), rgba(237, 233, 254, 0.9));
+    border-color: rgba(91, 33, 182, 0.14);
+}
+
+.login-page .forgot-recovery-role--coordinator .forgot-recovery-role-dot {
+    background: #7c3aed;
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+}
+
+.login-page .forgot-recovery-role-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--login-blue);
+    box-shadow: 0 0 0 3px rgba(10, 61, 143, 0.12);
+    flex-shrink: 0;
+}
+
+.login-page .forgot-recovery-lead {
+    margin: 4px 0 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: #64748b;
+    font-weight: 500;
+    max-width: 34ch;
+    text-align: center;
+}
+
+.login-page .forgot-recovery > .portal-back-link--compact {
+    margin: 0;
+    justify-self: start;
+}
+
+.login-page .portal-back-link--compact {
+    margin-bottom: 0;
+    padding: 6px 10px 6px 8px;
+    font-size: 0.8rem;
+    width: fit-content;
+    max-width: 100%;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.login-page .portal-back-link--compact::before,
+.login-page .portal-back-link--compact::after {
+    display: none;
+}
+
+.login-page .portal-back-link--compact:hover {
+    background: rgba(238, 244, 252, 0.72);
+    border-color: transparent;
+}
+
+.login-page .portal-back-link--compact .portal-back-link-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.login-page .forgot-recovery-form {
+    display: grid;
+    gap: 14px;
+}
+
+.login-page .forgot-recovery-panel {
+    display: grid;
+    gap: 12px;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.login-page .forgot-recovery-form .portal-field {
+    gap: 6px;
+}
+
+.login-page .forgot-recovery-form .portal-field-label {
+    font-size: 0.8rem;
+    color: #334155;
+}
+
+.login-page .forgot-recovery-form .portal-field > input:not([type="file"]) {
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: var(--login-radius-sm);
+    border: 1px solid rgba(10, 61, 143, 0.14);
+    background: #fff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-page .forgot-recovery-form .portal-field > input:not([type="file"]):focus {
+    border-color: rgba(10, 61, 143, 0.34);
+    box-shadow: 0 0 0 3px rgba(10, 61, 143, 0.1);
+    outline: none;
+}
+
+.login-page .forgot-recovery-submit {
+    padding-top: 2px;
+    margin-top: 0;
+}
+
+.login-page .forgot-recovery-submit .btn-primary {
+    margin-top: 0;
+    min-height: 46px;
+    border-radius: var(--login-radius-sm);
+    font-size: 0.92rem;
+    box-shadow: 0 10px 22px rgba(10, 61, 143, 0.18);
+}
+
+.login-page .forgot-recovery--loading {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: 36px 12px 24px;
+    text-align: center;
+    animation: forgot-recovery-fade-in 0.32s ease both;
+}
+
+.login-page .forgot-ios-status {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 2px;
+}
+
+.login-page .forgot-ios-status-svg {
+    width: 64px;
+    height: 64px;
+    display: block;
+    overflow: visible;
+}
+
+.login-page .forgot-ios-status-track,
+.login-page .forgot-ios-status-spinner {
+    fill: none !important;
+}
+
+.login-page .forgot-ios-status-track {
+    stroke: rgba(15, 23, 42, 0.08);
+    stroke-width: 2.5;
+}
+
+.login-page .forgot-ios-status-spinner {
+    stroke: #0a3d8f;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 28 110;
+    transform-origin: 26px 26px;
+    animation: forgot-ios-spin 0.9s cubic-bezier(0.4, 0.15, 0.2, 0.85) infinite;
+}
+
+.login-page .forgot-recovery-loading-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.02em;
+}
+
+.login-page .forgot-recovery-loading-copy {
+    margin: 0;
+    max-width: 28ch;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: #64748b;
+    font-weight: 500;
+}
+
+.login-page .forgot-recovery--success,
+.login-page .forgot-recovery--failed {
+    display: grid;
+    gap: 18px;
+    padding: 8px 0 2px;
+    justify-items: stretch;
+}
+
+.login-page .forgot-success-hero,
+.login-page .forgot-failed-hero {
+    display: grid;
+    justify-items: center;
+    gap: 16px;
+    text-align: center;
+    padding: 6px 4px 0;
+}
+
+.login-page .forgot-recovery--success .forgot-ios-status,
+.login-page .forgot-recovery--failed .forgot-ios-status {
+    width: 72px;
+    height: 72px;
+    margin: 0;
+    opacity: 0;
+    transform: scale(0.92);
+}
+
+.login-page .forgot-recovery--success .forgot-ios-status-svg,
+.login-page .forgot-recovery--failed .forgot-ios-status-svg {
+    width: 72px;
+    height: 72px;
+}
+
+.login-page .forgot-recovery--success.is-revealed .forgot-ios-status,
+.login-page .forgot-recovery--failed.is-revealed .forgot-ios-status {
+    animation: forgot-ios-status-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-page .forgot-ios-status-circle {
+    fill: none !important;
+    stroke: #22c55e;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 138.2;
+    stroke-dashoffset: 138.2;
+    transform-origin: 26px 26px;
+    transform: rotate(-90deg);
+}
+
+.login-page .forgot-ios-status-circle--failed {
+    stroke: #ef4444;
+}
+
+.login-page .forgot-recovery--success.is-revealed .forgot-ios-status-circle,
+.login-page .forgot-recovery--failed.is-revealed .forgot-ios-status-circle--failed {
+    animation: forgot-ios-circle-draw 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.08s forwards;
+}
+
+.login-page .forgot-ios-status-check {
+    fill: none !important;
+    stroke: #16a34a;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 36;
+    stroke-dashoffset: 36;
+}
+
+.login-page .forgot-recovery--success.is-revealed .forgot-ios-status-check {
+    animation: forgot-ios-check-draw 0.42s cubic-bezier(0.4, 0, 0.2, 1) 0.48s forwards;
+}
+
+.login-page .forgot-ios-status-cross {
+    fill: none !important;
+    stroke: #dc2626;
+    stroke-width: 2.8;
+    stroke-linecap: round;
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+}
+
+.login-page .forgot-recovery--failed.is-revealed .forgot-ios-status-cross-a {
+    animation: forgot-ios-check-draw 0.28s cubic-bezier(0.4, 0, 0.2, 1) 0.48s forwards;
+}
+
+.login-page .forgot-recovery--failed.is-revealed .forgot-ios-status-cross-b {
+    animation: forgot-ios-check-draw 0.28s cubic-bezier(0.4, 0, 0.2, 1) 0.62s forwards;
+}
+
+.login-page .forgot-success-copy,
+.login-page .forgot-failed-copy {
+    display: grid;
+    gap: 8px;
+    max-width: 34ch;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.login-page .forgot-recovery--success.is-revealed .forgot-success-copy,
+.login-page .forgot-recovery--failed.is-revealed .forgot-failed-copy {
+    animation: forgot-recovery-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+}
+
+.login-page .forgot-success-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #15803d;
+}
+
+.login-page .forgot-failed-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b91c1c;
+}
+
+.login-page .forgot-success-title,
+.login-page .forgot-failed-title {
+    margin: 0;
+    font-size: 1.28rem;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.login-page .forgot-success-lead,
+.login-page .forgot-failed-lead {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: #475569;
+    font-weight: 500;
+}
+
+.login-page .forgot-success-note,
+.login-page .forgot-failed-note {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: var(--login-radius);
+    background: linear-gradient(180deg, #f8fafc, #f1f5f9);
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.login-page .forgot-failed-note {
+    background: linear-gradient(180deg, #fff8f8, #fef2f2);
+    border-color: rgba(185, 28, 28, 0.1);
+}
+
+.login-page .forgot-recovery--success.is-revealed .forgot-success-note,
+.login-page .forgot-recovery--failed.is-revealed .forgot-failed-note {
+    animation: forgot-recovery-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both;
+}
+
+.login-page .forgot-success-note-icon {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    color: #0a3d8f;
+    display: grid;
+    place-items: center;
+}
+
+.login-page .forgot-success-note-icon svg {
+    width: 22px;
+    height: 22px;
+    display: block;
+    overflow: visible;
+}
+
+.login-page .forgot-success-note-icon svg,
+.login-page .forgot-success-note-icon svg * {
+    fill: none !important;
+    stroke: currentColor !important;
+}
+
+.login-page .forgot-success-note p,
+.login-page .forgot-failed-note p {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: #64748b;
+    font-weight: 500;
+    text-align: center;
+}
+
+.login-page .forgot-failed-note p {
+    color: #7f1d1d;
+}
+
+.login-page .forgot-recovery-success-actions,
+.login-page .forgot-recovery-failed-actions {
+    margin-top: 2px;
+    display: grid;
+    gap: 10px;
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.login-page .forgot-recovery--success.is-revealed .forgot-recovery-success-actions,
+.login-page .forgot-recovery--failed.is-revealed .forgot-recovery-failed-actions {
+    animation: forgot-recovery-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.96s both;
+}
+
+.login-page .forgot-recovery--success .btn-primary,
+.login-page .forgot-recovery--failed .btn-primary {
+    width: 100%;
+    min-height: 46px;
+    border-radius: var(--login-radius-sm);
+    font-size: 0.92rem;
+    font-weight: 700;
+    box-shadow: 0 10px 22px rgba(139, 26, 26, 0.18);
+}
+
+.login-page .forgot-recovery--failed .btn-secondary {
+    width: 100%;
+    min-height: 44px;
+    border-radius: var(--login-radius-sm);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #475569;
+    background: #fff;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    box-shadow: none;
+}
+
+.login-page .forgot-recovery--failed .btn-secondary:hover {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.18);
+    color: #0f172a;
+}
+
+@keyframes forgot-ios-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes forgot-ios-status-in {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes forgot-ios-circle-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes forgot-ios-check-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes forgot-recovery-fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes forgot-recovery-fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-page .portal-login-card:has(.portal-view--forgot.is-active) .portal-stage,
+.login-page .forgot-password-card:has(.forgot-recovery-form) .portal-login-card-inner,
+.login-page .forgot-password-card:has(.forgot-recovery--success) .portal-login-card-inner,
+.login-page .forgot-password-card:has(.forgot-recovery--failed) .portal-login-card-inner {
+    overflow: visible;
+}
+
+.login-page .portal-view--forgot .js-forgot-view-host {
+    min-height: 0;
+}
+
+.login-page .forgot-password-card,
+.login-page .forgot-password-card .portal-back-link {
+    pointer-events: auto;
+}
+
+.login-page .forgot-password-card .portal-back-link {
+    position: relative;
+    z-index: 4;
+    cursor: pointer;
+}
+
+@media (max-height: 760px) {
+    .login-page .portal-login-card:has(.portal-view--forgot.is-active),
+    .login-page .forgot-password-card {
+        max-height: calc(100vh - 32px);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .login-page .portal-login-card:has(.portal-view--forgot.is-active) .portal-login-card-inner,
+    .login-page .forgot-password-card .portal-login-card-inner {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(100, 116, 139, 0.28) transparent;
+    }
+
+    .login-page .portal-login-card:has(.portal-view--forgot.is-active) .portal-stage {
+        overflow: visible;
+    }
+
+    .login-page .portal-login-card:has(.portal-view--forgot.is-active) .portal-login-card-inner::-webkit-scrollbar,
+    .login-page .forgot-password-card .portal-login-card-inner::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .login-page .portal-login-card:has(.portal-view--forgot.is-active) .portal-login-card-inner::-webkit-scrollbar-thumb,
+    .login-page .forgot-password-card .portal-login-card-inner::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.28);
+        border-radius: var(--login-radius);
+    }
+
+    .login-page .forgot-recovery-submit {
+        position: sticky;
+        bottom: 0;
+        z-index: 2;
+        padding-top: 8px;
+        margin-top: 2px;
+        background: linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.92) 36%,
+            rgba(255, 255, 255, 0.98) 100%
+        );
+    }
+}
+
+.login-page .js-login-form-shell.is-shell-transitioning,
+.login-page .login-form-shell.is-shell-transitioning {
+    position: relative;
+    overflow: hidden;
+}
+
+.login-page .portal-login-card.is-ajax-swap,
+.login-page .forgot-password-card.is-ajax-swap {
+    animation: none;
+    transition: opacity 0.24s ease, transform 0.24s ease, visibility 0.24s ease;
+    will-change: transform, opacity;
+}
+
+.login-page .portal-login-card.is-shell-leaving,
+.login-page .forgot-password-card.is-shell-leaving,
+.login-page .portal-login-card.is-shell-leaving-back,
+.login-page .forgot-password-card.is-shell-leaving-back {
+    will-change: transform, opacity;
+}
+
+.login-page .portal-login-card.is-shell-leaving,
+.login-page .forgot-password-card.is-shell-leaving {
+    opacity: 0;
+    transform: translateX(-18px);
+    pointer-events: none;
+}
+
+.login-page .portal-login-card.is-shell-leaving-back,
+.login-page .forgot-password-card.is-shell-leaving-back {
+    opacity: 0;
+    transform: translateX(18px);
+    pointer-events: none;
+}
+
+.login-page .portal-login-card.is-shell-entering,
+.login-page .forgot-password-card.is-shell-entering {
+    opacity: 0;
+    transform: translateX(18px);
+}
+
+.login-page .portal-login-card.is-shell-entering-back,
+.login-page .forgot-password-card.is-shell-entering-back {
+    opacity: 0;
+    transform: translateX(-18px);
+}
+
+.login-page .portal-login-card.is-ajax-swap:not(.is-shell-entering):not(.is-shell-entering-back),
+.login-page .forgot-password-card.is-ajax-swap:not(.is-shell-entering):not(.is-shell-entering-back) {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.login-page .portal-login-card.is-ajax-swap .portal-link {
+    animation: none;
+}
+
+.login-page .register-success-panel {
+    display: grid;
+    gap: 12px;
+    text-align: center;
+    padding: 8px 0 4px;
+}
+
+.login-page .register-success-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(22, 163, 74, 0.12);
+    color: #16a34a;
+    font-size: 1.5rem;
+    font-weight: 800;
+}
+
+.login-page .register-success-panel h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    color: var(--login-text);
+}
+
+.login-page .register-success-panel p {
+    margin: 0;
+    color: #64748b;
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+
+.login-page .register-success-panel .btn-primary {
+    width: 100%;
+    min-height: 50px;
+    margin-top: 4px;
+    border-radius: 5px;
+}
+
+.student-pending-page {
+    --login-radius: 5px;
+    --pending-blue: #0a3d8f;
+    --pending-blue-dark: #072d6b;
+    --pending-text: #0f172a;
+    --pending-muted: #64748b;
+    --pending-border: #e8edf4;
+    --pending-green: #16a34a;
+    --pending-amber: #d97706;
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--pending-blue-dark);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--pending-text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+.student-pending-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.student-pending-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transform: scale(1.06);
+    filter: saturate(1.08);
+    animation: pending-bg-ken 22s ease-in-out infinite alternate;
+}
+
+.student-pending-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(145deg, rgba(4, 28, 69, 0.94) 0%, rgba(10, 61, 143, 0.78) 46%, rgba(7, 45, 107, 0.9) 100%),
+        radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.08), transparent 34%),
+        radial-gradient(circle at 82% 86%, rgba(22, 163, 74, 0.16), transparent 42%);
+}
+
+.student-pending-page.is-just-verified .student-pending-bg-overlay {
+    background:
+        linear-gradient(145deg, rgba(4, 28, 69, 0.92) 0%, rgba(10, 61, 143, 0.72) 42%, rgba(6, 78, 59, 0.55) 100%),
+        radial-gradient(circle at 50% 28%, rgba(74, 222, 128, 0.22), transparent 42%);
+}
+
+.student-pending-bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.42;
+    animation: pending-glow-drift 16s ease-in-out infinite alternate;
+}
+
+.student-pending-bg-glow--one {
+    width: 420px;
+    height: 420px;
+    top: -140px;
+    right: -90px;
+    background: rgba(26, 86, 184, 0.55);
+}
+
+.student-pending-bg-glow--two {
+    width: 340px;
+    height: 340px;
+    bottom: -110px;
+    left: -70px;
+    background: rgba(22, 163, 74, 0.28);
+    animation-delay: -7s;
+}
+
+.student-pending-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+}
+
+.student-pending-card {
+    width: min(100%, 460px);
+    padding: 0;
+    border-radius: var(--login-radius);
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9) inset,
+        0 28px 80px rgba(4, 28, 69, 0.34);
+    text-align: center;
+    animation: pending-card-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    overflow: hidden;
+}
+
+.student-pending-card.has-celebrate {
+    display: grid;
+}
+
+.student-pending-card.has-celebrate > * {
+    grid-area: 1 / 1;
+}
+
+.student-pending-logo {
+    width: 58px;
+    height: auto;
+    margin: 0 auto 14px;
+    display: block;
+}
+
+.student-pending-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 28px;
+    padding: 0 12px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: var(--pending-amber);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.student-pending-pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pending-amber);
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45);
+    animation: pending-pill-pulse 1.8s ease-out infinite;
+}
+
+.student-pending-hello {
+    margin: 0 0 4px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--pending-blue);
+}
+
+.pending-status h1,
+.student-pending-card > h1 {
+    margin: 0 0 8px;
+    font-size: clamp(1.32rem, 3vw, 1.55rem);
+    font-weight: 800;
+    color: var(--pending-text);
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+}
+
+.student-pending-lead {
+    margin: 0 0 22px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.pending-status {
+    padding: 32px 28px 26px;
+}
+
+.student-pending-card.has-celebrate .pending-status {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.student-pending-card.has-celebrate .pending-status.is-in {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    animation: pending-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pending-status.is-in .student-pending-step {
+    animation: pending-step-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pending-status.is-in .student-pending-step:nth-child(1) { animation-delay: 0.08s; }
+.pending-status.is-in .student-pending-step:nth-child(2) { animation-delay: 0.18s; }
+.pending-status.is-in .student-pending-step:nth-child(3) { animation-delay: 0.28s; }
+
+.student-pending-steps {
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 8px;
+    display: grid;
+    gap: 6px;
+    text-align: left;
+    border: 1px solid var(--pending-border);
+    border-radius: 12px;
+    background: #f8fafc;
+}
+
+.student-pending-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    padding: 12px 12px;
+    border-radius: 9px;
+    background: #fff;
+    border: 1px solid transparent;
+}
+
+.student-pending-step-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #94a3b8;
+}
+
+.student-pending-step-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.student-pending-step-copy {
+    display: grid;
+    gap: 2px;
+}
+
+.student-pending-step-copy strong {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #334155;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+}
+
+.student-pending-step-copy span {
+    font-size: 0.8rem;
+    color: var(--pending-muted);
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+.student-pending-step.is-done {
+    background: linear-gradient(180deg, #f0fdf4 0%, #fff 70%);
+    border-color: #bbf7d0;
+}
+
+.student-pending-step.is-done .student-pending-step-icon {
+    background: #dcfce7;
+    color: var(--pending-green);
+}
+
+.student-pending-step.is-done .student-pending-step-copy strong {
+    color: #166534;
+}
+
+.student-pending-step.is-current {
+    background: linear-gradient(180deg, #fffbeb 0%, #fff 78%);
+    border-color: #fde68a;
+}
+
+.student-pending-step.is-current .student-pending-step-icon {
+    background: #fef3c7;
+    color: var(--pending-amber);
+    animation: pending-current-glow 2s ease-in-out infinite;
+}
+
+.student-pending-step.is-current .student-pending-step-copy strong {
+    color: #92400e;
+}
+
+.student-pending-note {
+    margin: 0 0 18px;
+    color: var(--pending-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    font-weight: 500;
+}
+
+.student-pending-logout-form {
+    margin: 0;
+    width: 100%;
+}
+
+button.student-pending-logout {
+    font-family: inherit;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.student-pending-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: var(--login-radius);
+    background: #fff;
+    color: #475569;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+}
+
+.student-pending-logout:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #1e293b;
+    transform: translateY(-1px);
+}
+
+.pending-celebrate {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding: 42px 28px 32px;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(74, 222, 128, 0.16), transparent 46%),
+        #fff;
+}
+
+.pending-celebrate.is-leaving {
+    animation: pending-celebrate-out 0.4s ease both;
+    pointer-events: none;
+}
+
+.pending-celebrate[hidden] {
+    display: none !important;
+}
+
+.pending-celebrate-burst {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    display: grid;
+    place-items: center;
+}
+
+.pending-celebrate-ring {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 2px solid rgba(34, 197, 94, 0.28);
+    opacity: 0;
+}
+
+.pending-celebrate.is-revealed .pending-celebrate-ring {
+    animation: pending-ring-burst 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+.pending-celebrate.is-revealed .pending-celebrate-ring--two {
+    animation-delay: 0.62s;
+    border-color: rgba(10, 61, 143, 0.2);
+}
+
+.pending-celebrate-mark {
+    position: relative;
+    z-index: 1;
+    width: 96px;
+    height: 96px;
+    filter: drop-shadow(0 12px 24px rgba(22, 163, 74, 0.28));
+    opacity: 0;
+    transform: scale(0.82);
+}
+
+.pending-celebrate.is-revealed .pending-celebrate-mark {
+    animation: pending-mark-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pending-celebrate-svg {
+    width: 96px;
+    height: 96px;
+    display: block;
+    overflow: visible;
+}
+
+.pending-celebrate-track {
+    stroke: rgba(15, 23, 42, 0.08);
+    stroke-width: 2.4;
+    fill: none;
+}
+
+.pending-celebrate-circle {
+    stroke: #22c55e;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    fill: none;
+    stroke-dasharray: 138.2;
+    stroke-dashoffset: 138.2;
+    transform-origin: 26px 26px;
+    transform: rotate(-90deg);
+}
+
+.pending-celebrate.is-revealed .pending-celebrate-circle {
+    animation: pending-circle-draw 0.58s cubic-bezier(0.4, 0, 0.2, 1) 0.1s forwards;
+}
+
+.pending-celebrate-check {
+    stroke: #16a34a;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    stroke-dasharray: 36;
+    stroke-dashoffset: 36;
+}
+
+.pending-celebrate.is-revealed .pending-celebrate-check {
+    animation: pending-check-draw 0.42s cubic-bezier(0.4, 0, 0.2, 1) 0.52s forwards;
+}
+
+.pending-confetti {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 14px;
+    margin: -7px 0 0 -4px;
+    border-radius: 2px;
+    background: var(--c, #22c55e);
+    transform: rotate(var(--r, 0deg)) scale(0);
+    opacity: 0;
+}
+
+.pending-celebrate.is-revealed .pending-confetti {
+    animation: pending-confetti-burst 0.95s cubic-bezier(0.22, 1, 0.36, 1) calc(0.38s + var(--i) * 0.018s) both;
+}
+
+.pending-celebrate-copy {
+    display: grid;
+    gap: 8px;
+    max-width: 34ch;
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.pending-celebrate.is-revealed .pending-celebrate-copy {
+    animation: pending-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.72s both;
+}
+
+.pending-celebrate-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #15803d;
+}
+
+.pending-celebrate-copy h1 {
+    margin: 0;
+    font-size: clamp(1.55rem, 4vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+    background: linear-gradient(180deg, #052e16 0%, #166534 55%, #0a3d8f 140%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.pending-celebrate-copy p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--pending-muted);
+    font-weight: 500;
+}
+
+.pending-celebrate-continue {
+    appearance: none;
+    width: min(100%, 280px);
+    min-height: 48px;
+    margin-top: 4px;
+    border: 0;
+    border-radius: var(--login-radius);
+    background: linear-gradient(180deg, #1a56b8 0%, var(--pending-blue) 100%);
+    color: #fff;
+    font: inherit;
+    font-size: 0.92rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(10, 61, 143, 0.28);
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+.pending-celebrate.is-revealed .pending-celebrate-continue {
+    animation: pending-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) 1.05s both;
+}
+
+.pending-celebrate-continue:hover {
+    filter: brightness(1.06);
+}
+
+.pending-celebrate-continue:focus-visible {
+    outline: 2px solid #22c55e;
+    outline-offset: 3px;
+}
+
+@keyframes pending-bg-ken {
+    from { transform: scale(1.04); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes pending-glow-drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(22px, -16px) scale(1.08); }
+}
+
+@keyframes pending-card-in {
+    from { opacity: 0; transform: translateY(18px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes pending-pill-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.5); }
+    80%, 100% { box-shadow: 0 0 0 8px rgba(217, 119, 6, 0); }
+}
+
+@keyframes pending-current-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.28); }
+    50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+}
+
+@keyframes pending-step-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pending-mark-in {
+    from { opacity: 0; transform: scale(0.72); }
+    70% { transform: scale(1.08); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pending-circle-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes pending-check-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+@keyframes pending-ring-burst {
+    from { opacity: 0.7; transform: scale(0.7); }
+    to { opacity: 0; transform: scale(1.55); }
+}
+
+@keyframes pending-confetti-burst {
+    0% { opacity: 0; transform: translate(0, 0) rotate(var(--r, 0deg)) scale(0.2); }
+    18% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--x), var(--y)) rotate(calc(var(--r) + 48deg)) scale(1); }
+}
+
+@keyframes pending-fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pending-celebrate-out {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.97); }
+}
+
+@media (max-width: 420px) {
+    .pending-status,
+    .pending-celebrate {
+        padding: 26px 20px 22px;
+    }
+
+    .student-pending-step {
+        padding: 11px 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .student-pending-bg-img,
+    .student-pending-bg-glow,
+    .student-pending-card,
+    .student-pending-pill-dot,
+    .student-pending-step.is-current .student-pending-step-icon,
+    .pending-celebrate-mark,
+    .pending-celebrate-ring,
+    .pending-confetti,
+    .pending-celebrate-copy,
+    .pending-celebrate-continue,
+    .pending-celebrate.is-leaving,
+    .pending-status.is-in .student-pending-step {
+        animation: none !important;
+    }
+
+    .pending-celebrate-mark,
+    .pending-celebrate-copy,
+    .pending-celebrate-continue,
+    .pending-confetti {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none;
+    }
+
+    .pending-celebrate-circle,
+    .pending-celebrate-check {
+        stroke-dashoffset: 0 !important;
+    }
+
+    .pending-confetti,
+    .pending-celebrate-ring {
+        display: none;
+    }
+
+    .student-pending-logout {
+        transition: none;
+    }
+
+    .student-pending-logout:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .login-page .register-name-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+    .login-page .portal-login-card,
+    .login-page .portal-link,
+    .login-portal-gate-card {
+        animation: none;
+    }
+
+    .login-page .portal-link:hover,
+    .login-page .portal-login-form .btn-primary:hover,
+    .login-portal-gate-btn:hover:not(:disabled) {
+        transform: none;
+    }
+
+    .login-portal-gate-btn::after,
+    .login-page .portal-login-form .btn-primary::after,
+    .login-page .register-form .btn-primary::after {
+        animation: none;
+        display: none;
+    }
+}
+
+.login-page .portal-field > select {
+    width: 100%;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 5px;
+    background: #fafbfc;
+    color: var(--login-text);
+    padding: 13px 14px;
+    font: inherit;
+    min-height: 46px;
+}
+
+.login-page .portal-field > select:focus {
+    border-color: rgba(10, 61, 143, 0.5);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(10, 61, 143, 0.08);
+    outline: none;
+}
+
+.login-page .portal-select-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+}
+
+.login-page .portal-select-wrap.select-enhanced-wrap > select[data-enhanced="1"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.login-page .portal-login-card.has-open-select,
+.login-page .portal-login-card.has-open-select .portal-login-card-inner,
+.login-page .login-form-shell:has(.custom-select.is-open) {
+    overflow: visible;
+}
+
+.login-page .login-custom-select .custom-select-trigger {
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 5px;
+    background: #fafbfc;
+    box-shadow: none;
+    color: var(--login-text);
+    font: inherit;
+    transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+
+.login-page .login-custom-select .custom-select-trigger:hover {
+    border-color: #cbd5e1;
+    background: #fff;
+    box-shadow: none;
+    transform: none;
+}
+
+.login-page .login-custom-select.is-open .custom-select-trigger,
+.login-page .login-custom-select .custom-select-trigger:focus-visible {
+    border-color: rgba(10, 61, 143, 0.5);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(10, 61, 143, 0.08);
+}
+
+.login-page .login-custom-select .custom-select-value {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+.login-page .login-custom-select:not(.is-placeholder) .custom-select-value {
+    color: var(--login-text);
+}
+
+.login-page .login-custom-select .custom-select-caret::before {
+    border-right-color: #94a3b8;
+    border-bottom-color: #94a3b8;
+}
+
+.login-page .login-custom-select .custom-select-menu {
+    z-index: 30;
+    border: 1px solid #e2e8f0;
+    border-radius: var(--login-radius);
+    box-shadow: 0 16px 40px rgba(7, 45, 107, 0.16);
+    padding: 6px;
+}
+
+.login-page .login-custom-select .custom-select-option {
+    min-height: 42px;
+    border-radius: var(--login-radius-sm);
+}
+
+.login-page .login-custom-select .custom-select-option:hover,
+.login-page .login-custom-select .custom-select-option:focus-visible {
+    background: rgba(10, 61, 143, 0.06);
+}
+
+.login-page .login-custom-select .custom-select-option.is-selected {
+    background: linear-gradient(135deg, #0a3d8f, #1d5fbf);
+    box-shadow: 0 6px 16px rgba(10, 61, 143, 0.22);
+}
+
+.login-page .login-custom-select .custom-select-option.is-selected .custom-select-option-label {
+    color: #fff;
+}
+
+.login-page .login-custom-select .custom-select-option.is-selected .custom-select-option-dot {
+    background: rgba(255, 255, 255, 0.92);
+}
+
